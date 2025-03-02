@@ -42,8 +42,10 @@ The `plsi.py` script runs the Probabilistic Latent Semantic Analysis (PLSI) algo
   Use this parameter to run the algorithm on a subset of the data for faster experimentation.
 
 - **--matrix_type** *str*  
-  Specify which matrix to use for running PLSI. Options are `tfidf` (default) or `count`.  
+  Specify which matrix to use for running PLSI. Options are `tfidf` (default), `count`, and `tfidf_reweighted_count_vectors`.
   This selects whether the algorithm processes the TF-IDF matrix or the count vectors.
+  Loglikelihood is computed using count vectors even if you select `tfidf`.
+  If you select `tfidf_reweighted_count_vectors`, this will replace the count vectors.
 
 - **--use_wandb**
   Flag to set whether to log to Weights & Biases
