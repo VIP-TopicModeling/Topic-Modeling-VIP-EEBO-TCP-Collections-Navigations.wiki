@@ -240,14 +240,24 @@ squeue
 ```
 
 - Cancel a job:
-```ß
+```bash
 scancel <job_number>
 ```
 
-### 6. Summary of Key Points
+### 6. Using files in pace-ice-scripts folder
+Whenever you are running a file in this folder, your working directory should be this folder. 
+```bash
+cd pace-ice-scripts
+
+sbatch run_plsi.sbatch
+```
+
+### 7. Summary of Key Points
 - Use More Powerful Hardware: Make sure you are leveraging better CPUs (or GPUs) on PACE ICE rather than running locally.
 - Submit Jobs via SLURM: You don’t typically run Python scripts directly at the command line; you create an .sbatch script and submit it with sbatch.
 - Set Up Conda Environment on Compute Nodes: Allocate a node with salloc and install the necessary Python libraries. Then reference that environment in your scripts.
 - Monitor and Manage Jobs: Use squeue to check the status of your jobs and scancel <job_number> if you need to terminate one.
 
 That’s it! You now have the basic workflow for using PACE ICE effectively.
+
+
