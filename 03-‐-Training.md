@@ -245,11 +245,15 @@ scancel <job_number>
 ```
 
 ### 6. Using files in pace-ice-scripts folder
-Whenever you are running a file in this folder, your working directory should be this folder. 
+Whenever you are running a file in this folder, your working directory should be this folder. Run the three files in their pipeline order which is shown below.
 ```bash
 cd pace-ice-scripts
 
+sbatch run_preprocess.sbatch
+
 sbatch run_plsi.sbatch
+
+sbatch run_visualization.sbatch
 ```
 
 ### 7. Summary of Key Points
