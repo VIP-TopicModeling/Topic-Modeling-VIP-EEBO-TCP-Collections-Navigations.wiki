@@ -111,11 +111,9 @@ In this example, the script runs with 10 topics on the count vectors (using 100%
 
 ## Using PACE-ICE
 
-
 ### 1. Why Use PACE ICE?
 
 PACE ICE provides better CPUs (and potentially GPUs if needed) than a typical local machine. For instance, running `plsi.py` locally on a MacBook Air might take 5 hours (for 10 topics and 100 iterations). On PACE ICE, you can reduce this to around 30 minutes when fully utilizing the available resources.
-
 
 ### 2. Logging In
 
@@ -125,7 +123,7 @@ To log in to PACE ICE, use the following command:
 ssh <your_gt_username>@login-ice.pace.gatech.edu
 ```
 
-You’ll be prompted for your GT password. Once logged in, you can move to the `scratch/` folder and clone any repository you need:
+You'll be prompted for your GT password. Once logged in, you can move to the `scratch/` folder and clone any repository you need:
 
 ```bash
 cd scratch
@@ -134,7 +132,6 @@ git clone https://github.com/VIP-TopicModeling/Topic-Modeling-VIP-EEBO-TCP-Colle
 ```
 
 Now you are ready to leverage the powerful compute resources of PACE ICE.
-
 
 ### 3. What is a Job?
 
@@ -148,7 +145,7 @@ Unlike running Python scripts locally, on PACE ICE you submit jobs via SLURM scr
 #SBATCH -N 1                       # 1 node
 #SBATCH --ntasks-per-node=1        # 1 task per node
 #SBATCH --cpus-per-task=24         # Use all 24 cores
-#SBATCH --mem=700G                 # Request 700 GB
+#SBATCH --mem=32G                  # Request 32 GB memory
 #SBATCH -t 4:00:00                 # Time limit (4 hours)
 #SBATCH -q coe-ice                 # Partition
 #SBATCH -o Report-%j.out           # Output file
@@ -190,12 +187,11 @@ time python plsi.py \
     --use_wandb \
     --wandb_project "${WANDB_PROJECT}" \
     2>&1 | sed 's/\r/\n/g' > Report-$SLURM_JOB_ID.out
-
 ```
 
 ### 4. Setting Up Your Anaconda Environment
 
-Before submitting SLURM jobs that depend on Python libraries, you should set up a conda environment on a compute node (not on the login node). Here’s an example sequence of commands:
+Before submitting SLURM jobs that depend on Python libraries, you should set up a conda environment on a compute node (not on the login node). Here's an example sequence of commands:
 
 ```bash
 # Allocate a compute node for 1 hour
@@ -208,12 +204,14 @@ module load anaconda3/2022.05.0.1
 conda create -n vip-ted python=3.10
 source activate vip-ted
 
-# Install libraries
-conda install numpy pandas tqdm nltk
+# Install required libraries
+conda install numpy pandas tqdm nltk scipy
+pip install wandb  # For logging experiments
 python -c "import nltk; nltk.download('wordnet')"
-python -c 'import numpy, pandas, tqdm, nltk; print("All good!")'
+
+# Verify installations
+python -c 'import numpy, pandas, tqdm, nltk, scipy; print("All dependencies installed!")'
 python -c 'import sys; print(sys.version)'
-python -c 'import scipy; print("All good!")'
 
 # Exit the compute node
 exit
@@ -224,8 +222,6 @@ Once the conda environment is set up, you can use it in your SLURM scripts by lo
 ```bash
 source activate vip-ted
 ```
-
-(as shown in the example `run_plsi.sbatch`).
 
 ### 5. Submitting the job
 - Submit the job from the login node (the node you land on after ssh):
@@ -245,23 +241,33 @@ scancel <job_number>
 ```
 
 ### 6. Using files in pace-ice-scripts folder
-Whenever you are running a file in this folder, your working directory should be this folder. Run the three files in their pipeline order which is shown below.
+Whenever you are running a file in this folder, your working directory should be this folder. Run the three files in their pipeline order as shown below:
+
 ```bash
 cd pace-ice-scripts
 
+# Step 1: Preprocess the data
+# Note: This requires the parsed texts directory
 sbatch run_preprocess.sbatch
 
+# Step 2: Run PLSI algorithm
 sbatch run_plsi.sbatch
 
+# Step 3: Generate visualizations
 sbatch run_visualization.sbatch
 ```
 
+Important Parameters:
+- For `run_preprocess.sbatch`: Make sure `--parsed_texts_dir` points to your parsed texts directory
+- For `run_plsi.sbatch`: Adjust `N_TOPICS` and `MAX_ITER` as needed
+- For `run_visualization.sbatch`: The visualization will use the same number of topics as specified in the PLSI step
+
 ### 7. Summary of Key Points
 - Use More Powerful Hardware: Make sure you are leveraging better CPUs (or GPUs) on PACE ICE rather than running locally.
-- Submit Jobs via SLURM: You don’t typically run Python scripts directly at the command line; you create an .sbatch script and submit it with sbatch.
+- Submit Jobs via SLURM: You don't typically run Python scripts directly at the command line; you create an .sbatch script and submit it with sbatch.
 - Set Up Conda Environment on Compute Nodes: Allocate a node with salloc and install the necessary Python libraries. Then reference that environment in your scripts.
 - Monitor and Manage Jobs: Use squeue to check the status of your jobs and scancel <job_number> if you need to terminate one.
+- Pipeline Order: Always run the scripts in order (preprocess → plsi → visualization) as each step depends on the output of the previous step.
 
-That’s it! You now have the basic workflow for using PACE ICE effectively.
-
+That's it! You now have the basic workflow for using PACE ICE effectively.
 
