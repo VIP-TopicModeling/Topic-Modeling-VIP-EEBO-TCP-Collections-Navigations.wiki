@@ -153,7 +153,7 @@ Unlike running Python scripts locally, on PACE ICE you submit jobs via SLURM scr
 #SBATCH -q coe-ice                 # Partition
 #SBATCH -o Report-%j.out           # Output file
 #SBATCH --mail-type=BEGIN,END,FAIL # Email notifications
-#SBATCH --mail-user=tpark309@gatech.edu
+#SBATCH --mail-user=<your_gt_email_address>
 
 # Load Anaconda module
 module load anaconda3/2022.05.0.1
