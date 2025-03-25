@@ -169,7 +169,7 @@ N_TOPICS=20
 MAX_ITER=100
 
 # Create wandb project name
-WANDB_PROJECT="VIP-Topic-Modelling-pLSI-T${N_TOPICS}-I${MAX_ITER}"
+WANDB_PROJECT="VIP-Topic-Modelling-pLSI"
 
 # Optional: Verify CPU usage
 echo "Running on $(nproc) cores"
