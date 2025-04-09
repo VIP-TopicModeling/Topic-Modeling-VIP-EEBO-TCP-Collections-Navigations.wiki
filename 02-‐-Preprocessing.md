@@ -2,8 +2,14 @@
 Generate word count vectors necessary for topic modelling from a corpus (e.g., texts under `Navigations_headed_xml/Parsed_texts/`).
 
 ```sh
-python -m preprocess make_vectors -o out/vectors --vector_dim_limit 5000
+PARSED_TEXTS_DIR="out/PreprocessedTexts"
+python -m preprocess make_vectors -o out/vectors -i "${PARSED_TEXTS_DIR}" --vector_dim_limit 5000
 ```
+
+`PARSED_TEXTS_DIR` should be output directory of decoded XMLs from dataset preparation step ([01 ‐ Dataset](https://github.com/VIP-TopicModeling/Topic-Modeling-VIP-EEBO-TCP-Collections-Navigations/wiki/01-%E2%80%90-Dataset)).
+If you don't specify it using the `-i` option it will use [Parsed_texts/](https://github.com/VIP-TopicModeling/Topic-Modeling-VIP-EEBO-TCP-Collections-Navigations/tree/master/Navigations_headed_xml/Parsed_texts).
+You can also specify `--filter parsed_text` to only use files ending with "parsed_text.txt", which is useful if you are using the old dataset preprocessing pipeline, but otherwise omit it.
+
 Run `python -m preprocess make_vectors --help` to explore more options.
 
 This will produce the following files in `out/vectors`:
