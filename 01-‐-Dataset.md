@@ -15,6 +15,6 @@ python -m preprocess decode_xml_texts -i Navigations_headed_xml/B/ -o "${OUTPUT_
 ```
 and make sure to read the texts from `OUTPUT_DIR`.
 
-As of April 8th 2025, the texts are preprocessed using the `Spring2025` algorithm (`--method Spring2025` or default), which removes metadata tags according to [Keying/Coding Specifications](https://textcreationpartnership.org/docs/dox/instruct3.html).
+As of April 8th 2025, the texts are preprocessed using the `Spring2025` algorithm (`--method Spring2025` or default; use `--method Fall2024` if you want the old algorithm), which removes metadata tags according to [Keying/Coding Specifications](https://textcreationpartnership.org/docs/dox/instruct3.html).
 It however does not separate headings, body, contents, lists, tables etc. and flattens the tree undiscriminately.
 In the future one could generate texts with appropriate formatting for each type to improve the (machine-)legibility of the text and preserve more structure in the text.
