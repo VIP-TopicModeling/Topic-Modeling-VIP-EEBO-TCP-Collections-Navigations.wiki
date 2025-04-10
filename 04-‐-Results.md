@@ -63,3 +63,111 @@ python visualization.py --matrix_dir vectors_in_csv/plsi_vectors --data_dir out/
 ```
 
 In this example, the script visualizes the insights from the matrices produced after running the PLSI algorithm with 10 topics for 100 iterations. It takes 2 to 3 seconds to run.
+
+### Visualization Dashboard for Document-Topic Similarity Graphs
+
+This single-page webapp (`index.html`) visualizes document clusters based on topic similarity. It uses `p-document-topic.csv` and `topic-words.txt` to render a force-directed graph with filtering and interaction features.
+
+---
+
+#### File Dependencies
+
+- **index.html** – main webapp (includes HTML, JS, CSS)
+- **p-document-topic.csv** – CSV with topic distributions per document (rows = docs, columns = topic probabilities)
+- **topic-words.txt** – text file with per-topic keyword lists, formatted as:
+
+  ```
+  ## Topic 0 ##
+  1 | policy | 0.211
+  2 | reform | 0.190
+  ```
+
+---
+
+#### Usage Instructions
+
+1. Place all files in the same directory.
+2. Open `index.html` in a browser.
+3. The app will:
+   - Load the CSV and topic word files.
+   - Build a similarity graph using cosine or Euclidean metrics.
+   - Filter documents and clusters based on controls.
+
+---
+
+#### Interface Overview
+
+**Graph Area**
+- Each document is a node.
+- Edges are added when similarity > threshold.
+
+**Sidebar Controls**
+- **Similarity Threshold**  
+  Sets the minimum similarity for linking two nodes.
+  
+- **Similarity Metric**  
+  Either `cosine` or `euclidean` (converted to similarity).
+
+- **# of Largest Clusters to Keep**  
+  Limits how many clusters are visualized.
+
+- **Topic Sum Threshold**  
+  Controls how many dominant topics are shown per cluster.
+
+- **Topic Viewer**  
+  - Select a topic.
+  - Set a topic probability threshold (0–1).
+  - Filter to show only documents relevant to that topic.
+
+- **Simulation Controls**  
+  Adjust D3 force layout: link distance and repulsion.
+
+---
+
+#### Cluster Interaction
+
+- Click a cluster row → highlights all nodes in that cluster.
+- Modal shows:
+  - Cluster size.
+  - Top topics (based on centroid).
+  - Top 10 words for each dominant topic.
+
+---
+
+#### Tooltip and Highlighting
+
+- Hover on a node → shows full topic distribution.
+- Selecting a topic → highlights documents where that topic is dominant.
+
+---
+
+#### Technical Notes
+
+- Graph is redrawn when any parameter is updated.
+- Clustering is performed client-side via DFS over similarity links.
+- Euclidean distance is converted to similarity using `1 / (1 + distance)`.
+
+---
+
+#### Example Input (CSV)
+
+`p-document-topic.csv`:
+```
+0.03,0.01,0.92,0.02,...
+0.21,0.52,0.04,0.01,...
+...
+```
+
+`topic-words.txt`:
+```
+## Topic 3 ##
+1 | government | 0.234
+2 | law | 0.211
+...
+```
+
+---
+
+#### No Backend Required
+
+Everything runs in-browser. Works offline once files are present.
