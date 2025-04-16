@@ -9,9 +9,10 @@ At the beginning of our project we had preprocessing scripts which operated only
 However, to preprocess the entire collection using a slightly better algorithm execute the following:
 ```sh
 OUTPUT_DIR="out/PreprocessedTexts"
-python -m preprocess decode_xml_texts -i Navigations_headed_xml/A0-A5/ -o "${OUTPUT_DIR}"
-python -m preprocess decode_xml_texts -i Navigations_headed_xml/A6-9/ -o "${OUTPUT_DIR}"
-python -m preprocess decode_xml_texts -i Navigations_headed_xml/B/ -o "${OUTPUT_DIR}"
+METADATA_OUTPUT_DIR="out/PreprocessedMeta"
+python -m preprocess decode_xml_texts -i Navigations_headed_xml/A0-A5/ -o "${OUTPUT_DIR}" --metadata_output_dir "${METADATA_OUTPUT_DIR}"
+python -m preprocess decode_xml_texts -i Navigations_headed_xml/A6-9/ -o "${OUTPUT_DIR}" --metadata_output_dir "${METADATA_OUTPUT_DIR}"
+python -m preprocess decode_xml_texts -i Navigations_headed_xml/B/ -o "${OUTPUT_DIR}" --metadata_output_dir "${METADATA_OUTPUT_DIR}"
 ```
 and make sure to read the texts from `OUTPUT_DIR`.
 
