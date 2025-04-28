@@ -68,6 +68,8 @@ In this example, the script visualizes the insights from the matrices produced a
 
 This single-page webapp (`index.html`) visualizes document clusters based on topic similarity. It uses `p-document-topic.csv` and `topic-words.txt` to render a force-directed graph with filtering and interaction features.
 
+The necessary files can be found under: `./document_network`.
+
 ---
 
 #### File Dependencies
